@@ -5,6 +5,17 @@ date: "2026-11-19"
 displayDate: "NOV 19, 2026"
 tag: "APPLIED AI"
 readTime: "2 MIN READ"
+keywords:
+  - "Claude routines"
+  - "Claude Code"
+  - "automated pull requests"
+  - "production error triage"
+  - "5xx error automation"
+  - "Pino logger"
+  - "SolarWinds Papertrail"
+  - "on-call incident automation"
+  - "automated root cause analysis"
+  - "Applied AI"
 ---
 
 ## // THE ORIGINAL SETUP

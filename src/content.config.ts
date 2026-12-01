@@ -10,6 +10,15 @@ const notes = defineCollection({
     displayDate: z.string().optional(),
     tag: z.string().default('APPLIED AI'),
     readTime: z.string().default('2 MIN READ'),
+    keywords: z.array(z.string()).optional(),
+    ogImage: z.string().optional(),
+    ogImageAlt: z.string().optional(),
+    about: z.object({
+      name: z.string(),
+      url: z.string(),
+      codeRepository: z.string().optional(),
+      applicationCategory: z.string().optional(),
+    }).optional(),
   }),
 });
 

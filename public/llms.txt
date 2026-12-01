@@ -7,9 +7,12 @@ Nikhil Sahani (also known as h4r0015k) specializes in distributed systems, backe
 ## Core Pages & Notes
 - [Homepage](https://nikhilsahani.com/): Primary portfolio, background, and overview of production tools and systems experiments.
 - [Notes Archive](https://nikhilsahani.com/notes/): Occasional scratchpad notes on bugs, architecture decisions, and tooling write-ups.
+- [Building Harbor: A Local Workbench for Claude Code](https://nikhilsahani.com/notes/building-harbor-local-workbench-for-claude-code/): Technical note on Harbor, a local Go and web workbench for managing Claude Code sessions, plans, diff reviews, and GitHub PRs in one place.
 - [Resolving Prod Issues Automatically Using Claude Routines](https://nikhilsahani.com/notes/resolving-prod-issues-automatically-using-claude-routines/): Technical note detailing a real-world pipeline using Pino, SolarWinds Papertrail, and Claude routines to investigate production 5xx errors and open draft pull requests automatically.
 
 ## Software Projects
+- [Harbor](https://nikhilsahani.com/harbor/): Local workbench for Claude Code built with Go (PTY, WebSockets, fsnotify, MCP) and SolidJS for managing parallel sessions, plans, diffs, and PRs.
+- [Harbor Source Code](https://github.com/h4r0015k/harbor): GitHub repository for Harbor.
 - [Mountain](https://nikhilsahani.com/Mountain/): Local-first, zero-knowledge browser password vault using Web Crypto API with AES-256-GCM, PBKDF2, and BIP-39 recovery in client-side IndexedDB.
 - [Mountain Source Code](https://github.com/h4r0015k/Mountain): GitHub repository for the Mountain zero-knowledge password vault.
 - [Memory Allocator Source Code](https://github.com/h4r0015k/Memory): Custom heap memory allocator in ANSI C implementing malloc, free, realloc, and calloc, tested via LD_PRELOAD.

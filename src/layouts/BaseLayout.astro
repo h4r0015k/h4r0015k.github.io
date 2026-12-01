@@ -7,6 +7,9 @@ interface Props {
   canonicalUrl?: string;
   ogType?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  articlePublishedTime?: string;
+  articleSection?: string;
   jsonLd?: Record<string, any>;
   keywords?: string[];
   navMode?: 'home' | 'notes' | 'article';
@@ -19,6 +22,9 @@ const {
   canonicalUrl = "https://nikhilsahani.com/",
   ogType = "website",
   ogImage = "https://nikhilsahani.com/og-image.png",
+  ogImageAlt = "Nikhil Sahani - Senior Product Engineer",
+  articlePublishedTime,
+  articleSection,
   jsonLd,
   keywords,
   navMode = 'home',
@@ -86,12 +92,22 @@ const defaultJsonLd = {
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nikhil Sahani - Senior Product Engineer">
+  <meta property="og:image:alt" content={ogImageAlt}>
+  {ogType === 'article' && articlePublishedTime && (
+    <meta property="article:published_time" content={articlePublishedTime}>
+  )}
+  {ogType === 'article' && (
+    <meta property="article:author" content="https://nikhilsahani.com/#person">
+  )}
+  {ogType === 'article' && articleSection && (
+    <meta property="article:section" content={articleSection}>
+  )}
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImage}>
+  <meta name="twitter:image:alt" content={ogImageAlt}>
 
   <meta name="theme-color" content="#070a08">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">

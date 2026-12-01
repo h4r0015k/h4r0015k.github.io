@@ -14,41 +14,87 @@ export async function getStaticPaths() {
 const { note } = Astro.props;
 const { Content } = await render(note);
 
-const keywords = [
-  "Claude routines",
-  "Claude Code",
-  "automated pull requests",
-  "production error triage",
-  "5xx error automation",
-  "Pino logger",
-  "SolarWinds Papertrail",
-  "on-call incident automation",
-  "automated root cause analysis",
-  "Applied AI"
-];
+const keywords = note.data.keywords ?? [];
+const ogImage = note.data.ogImage ?? "https://nikhilsahani.com/og-image.png";
+const ogImageAlt = note.data.ogImageAlt ?? note.data.title;
 
 const canonicalUrl = `https://nikhilsahani.com/notes/${note.id}/`;
-const jsonLd = {
-  "@context": "https://schema.org",
+
+const techArticle: Record<string, any> = {
   "@type": "TechArticle",
   "headline": note.data.title,
   "description": note.data.description,
   "url": canonicalUrl,
-  "image": "https://nikhilsahani.com/og-image.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonicalUrl
+  },
+  "image": ogImage,
   "datePublished": note.data.date,
   "dateModified": note.data.date,
+  "articleSection": note.data.tag,
   "author": {
     "@type": "Person",
+    "@id": "https://nikhilsahani.com/#person",
     "name": "Nikhil Sahani",
-    "url": "https://nikhilsahani.com/#person"
+    "url": "https://nikhilsahani.com/"
   },
   "publisher": {
     "@type": "Person",
+    "@id": "https://nikhilsahani.com/#person",
     "name": "Nikhil Sahani",
-    "url": "https://nikhilsahani.com/#person"
+    "url": "https://nikhilsahani.com/"
   },
-  "inLanguage": "en-US",
-  "keywords": keywords
+  "inLanguage": "en-US"
+};
+
+if (keywords.length > 0) {
+  techArticle.keywords = keywords;
+}
+
+if (note.data.about) {
+  const aboutEntity: Record<string, any> = {
+    "@type": "SoftwareApplication",
+    "name": note.data.about.name,
+    "url": note.data.about.url
+  };
+  if (note.data.about.codeRepository) {
+    aboutEntity.codeRepository = note.data.about.codeRepository;
+  }
+  if (note.data.about.applicationCategory) {
+    aboutEntity.applicationCategory = note.data.about.applicationCategory;
+  }
+  techArticle.about = aboutEntity;
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    techArticle,
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikhilsahani.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Notes",
+          "item": "https://nikhilsahani.com/notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": note.data.title,
+          "item": canonicalUrl
+        }
+      ]
+    }
+  ]
 };
 ---
 
@@ -57,6 +103,10 @@ const jsonLd = {
   description={note.data.description}
   canonicalUrl={canonicalUrl}
   ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  articlePublishedTime={note.data.date}
+  articleSection={note.data.tag}
   jsonLd={jsonLd}
   keywords={keywords}
   navMode="article"

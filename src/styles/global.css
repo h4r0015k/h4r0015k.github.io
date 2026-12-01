@@ -989,6 +989,39 @@ body {
   border-radius: 2px;
 }
 
+.content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent-border);
+  transition: text-decoration-color 0.15s ease;
+}
+
+.content a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.content ul {
+  margin: 0 0 20px 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.content li {
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.content li::marker {
+  color: var(--accent);
+}
+
+.content strong {
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
 .pipeline-box {
   background: var(--bg-panel);
   border: 1px solid var(--accent-border);
