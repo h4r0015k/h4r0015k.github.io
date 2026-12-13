@@ -5,6 +5,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalUrl?: string;
+  robots?: string;
   ogType?: string;
   ogImage?: string;
   ogImageAlt?: string;
@@ -20,6 +21,7 @@ const {
   title = "Nikhil Sahani - Senior Product Engineer | Backend & Systems",
   description = "Nikhil Sahani (h4r0015k) - Senior Product Engineer with 7+ years of experience building distributed backends, system internals, and practical AI tooling.",
   canonicalUrl = "https://nikhilsahani.com/",
+  robots,
   ogType = "website",
   ogImage = "https://nikhilsahani.com/og-image.png",
   ogImageAlt = "Nikhil Sahani - Senior Product Engineer",
@@ -79,15 +81,22 @@ const defaultJsonLd = {
   
   <meta name="description" content={description}>
   <meta name="author" content="Nikhil Sahani">
+  {robots && (
+    <meta name="robots" content={robots}>
+  )}
   {keywords && keywords.length > 0 && (
     <meta name="keywords" content={keywords.join(', ')}>
   )}
-  <link rel="canonical" href={canonicalUrl}>
+  {canonicalUrl && (
+    <link rel="canonical" href={canonicalUrl}>
+  )}
   
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content={ogType}>
-  <meta property="og:url" content={canonicalUrl}>
+  {canonicalUrl && (
+    <meta property="og:url" content={canonicalUrl}>
+  )}
   <meta property="og:site_name" content="Nikhil Sahani">
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
