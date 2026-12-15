@@ -63,6 +63,26 @@ const defaultJsonLd = {
       "mainEntityOfPage": "https://nikhilsahani.com/",
       "email": "hire@nikhilsahani.com",
       "telephone": "+918104408291",
+      "nationality": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Thane",
+        "addressRegion": "MH",
+        "addressCountry": "IN"
+      },
+      "knowsAbout": [
+        "Distributed Systems",
+        "Backend Architecture",
+        "Go",
+        "System Internals",
+        "ANSI C",
+        "Applied AI",
+        "Claude Code",
+        "Local-First Software"
+      ],
       "sameAs": [
         "https://github.com/h4r0015k",
         "https://www.linkedin.com/in/nikhil-sahani/"
@@ -98,6 +118,8 @@ const defaultJsonLd = {
     <meta property="og:url" content={canonicalUrl}>
   )}
   <meta property="og:site_name" content="Nikhil Sahani">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -119,7 +141,11 @@ const defaultJsonLd = {
   <meta name="twitter:image:alt" content={ogImageAlt}>
 
   <meta name="theme-color" content="#070a08">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml">
   <link rel="ard" href="/.well-known/ard.json">
