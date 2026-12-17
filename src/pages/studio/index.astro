@@ -1,0 +1,650 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageTitle = "Studio — Code-Generated Video Series | Nikhil Sahani";
+const pageDescription =
+  "Short-form videos built directly in code with Three.js, Canvas, Web Audio, Claude Code, and Gemini — starting with Code Lore Ep. 1: The $75 Game.";
+const canonicalUrl = "https://nikhilsahani.com/studio/";
+const keywords = [
+  "Nikhil Sahani",
+  "h4r0015k",
+  "Code Lore",
+  "The $75 Game",
+  "Three.js video generation",
+  "Claude Code",
+  "Gemini",
+  "ElevenLabs",
+  "Web Audio",
+  "programmatic video"
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${canonicalUrl}#webpage`,
+      "url": canonicalUrl,
+      "name": pageTitle,
+      "description": pageDescription,
+      "isPartOf": {
+        "@id": "https://nikhilsahani.com/#website"
+      },
+      "author": {
+        "@id": "https://nikhilsahani.com/#person"
+      },
+      "publisher": {
+        "@id": "https://nikhilsahani.com/#person"
+      },
+      "inLanguage": "en-US",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@id": `${canonicalUrl}#code-lore-ep-1`
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${canonicalUrl}#code-lore-ep-1`,
+      "name": "Code Lore Ep. 1: The $75 Game",
+      "description": "How two guys trying to play a $75 space game ended up writing Unix and C. Built in code with Three.js, HTML5 Canvas, Web Audio, Claude Code (Opus), Gemini, and ElevenLabs.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/SvXVeSED1WA/hqdefault.jpg",
+      "uploadDate": "2026-12-17",
+      "duration": "PT55S",
+      "contentUrl": "https://youtube.com/shorts/SvXVeSED1WA",
+      "embedUrl": "https://www.youtube.com/embed/SvXVeSED1WA",
+      "creator": {
+        "@id": "https://nikhilsahani.com/#person"
+      },
+      "isPartOf": {
+        "@id": `${canonicalUrl}#webpage`
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nikhilsahani.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Studio",
+          "item": canonicalUrl
+        }
+      ]
+    }
+  ]
+};
+
+const episodes = [
+  {
+    id: "ep-1",
+    tab: "Ep. 1",
+    stamp: "PUBLISHED",
+    kicker: "CODE LORE · EPISODE 01",
+    title: "The $75 Game",
+    teaser: "How two guys trying to play a $75 space game ended up writing Unix and C.",
+    note: "I threw out the first draft because it looked like generic AI slop — glowing text, fake HUD chrome, all that. Rebuilt the whole thing as a quiet dark desk with real archive photos, hand-placed paper sheets, and one lamp casting shadows.",
+    meta: "55s · YouTube Shorts (1080×1920)",
+    stack: "Claude Code (Opus) · Gemini · ElevenLabs · Three.js · Canvas · Web Audio",
+    watchUrl: "https://youtube.com/shorts/SvXVeSED1WA",
+    queued: false
+  },
+  {
+    id: "ep-2",
+    tab: "Ep. 2",
+    stamp: "IN QUEUE",
+    kicker: "CODE LORE · EPISODE 02",
+    title: "Locked in the drawer",
+    teaser: "Still picking which piece of software history deserves the next folder.",
+    note: "Got a few ideas written down, haven't pulled the archive sources or cut the voice-over yet.",
+    meta: "Up next",
+    queued: true
+  },
+  {
+    id: "ep-3",
+    tab: "Ep. 3",
+    stamp: "EMPTY TAB",
+    kicker: "CODE LORE · EPISODE 03",
+    title: "Queued — story not locked yet",
+    teaser: "The folder has tabs for five episodes, so I'm holding myself to at least five before judging whether this works.",
+    note: "Nothing drafted here yet.",
+    meta: "TBD",
+    queued: true
+  },
+  {
+    id: "ep-4",
+    tab: "Ep. 4",
+    stamp: "EMPTY TAB",
+    kicker: "CODE LORE · EPISODE 04",
+    title: "Queued — story not locked yet",
+    teaser: "Waiting on Episodes 1 through 3.",
+    note: "Same rules apply: real photos, real source code, zero invented quotes.",
+    meta: "TBD",
+    queued: true
+  },
+  {
+    id: "ep-5",
+    tab: "Ep. 5",
+    stamp: "EMPTY TAB",
+    kicker: "CODE LORE · EPISODE 05",
+    title: "Queued — story not locked yet",
+    teaser: "End of the first case folder.",
+    note: "Once all five are up, I'll decide whether to keep going with Code Lore or try a totally different format.",
+    meta: "TBD",
+    queued: true
+  }
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalUrl={canonicalUrl}
+  robots="index, follow"
+  ogImageAlt="Studio — Code-Generated Video Series by Nikhil Sahani"
+  keywords={keywords}
+  jsonLd={jsonLd}
+  navMode="notes"
+>
+  <header class="studio-header">
+    <h1>STUDIO</h1>
+    <p class="lead">
+      Trying something outside normal work: making short videos directly in code instead of opening a video editor, using LLMs to iterate on scenes, timings, and frame checks.
+    </p>
+    <p class="lead secondary">
+      Starting with one series below — each folder holds the finished clip, the models and tools behind it, and notes on how it came together.
+    </p>
+  </header>
+
+  <main>
+    <!-- Physical desk + clickable Code Lore case folder -->
+    <section aria-labelledby="desk-heading">
+      <h2 class="sr-only" id="desk-heading">Code Lore Case Folder</h2>
+
+      <div class="desk-mat">
+        <div class="desk-caption">
+          <span>Series 01 — <strong>Code Lore</strong></span>
+          <span class="desk-caption-sub">flip tabs to inspect the folder</span>
+        </div>
+
+        <div class="folder-wrap">
+          <div class="folder-tabs" role="tablist" aria-label="Code Lore episodes">
+            {episodes.map((ep, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${ep.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`panel-${ep.id}`}
+                data-tab={ep.id}
+                class={`folder-tab ${idx === 0 ? "is-active" : ""} ${ep.queued ? "is-queued" : ""}`}
+              >
+                {ep.tab}
+              </button>
+            ))}
+          </div>
+
+          <div class="folder-jacket">
+            {episodes.map((ep, idx) => (
+              <article
+                role="tabpanel"
+                id={`panel-${ep.id}`}
+                aria-labelledby={`tab-${ep.id}`}
+                data-panel={ep.id}
+                hidden={idx !== 0}
+                class={`dossier-sheet ${ep.queued ? "is-queued" : ""}`}
+              >
+                <div class="sheet-top">
+                  <span class="sheet-kicker">{ep.kicker}</span>
+                  <span class="rubber-stamp">{ep.stamp}</span>
+                </div>
+
+                <h3 class="sheet-title">{ep.title}</h3>
+                <p class="sheet-teaser">{ep.teaser}</p>
+
+                <div class="sheet-margin-note">
+                  <span class="margin-tag">note</span>
+                  <p>{ep.note}</p>
+                </div>
+
+                {ep.stack && (
+                  <div class="sheet-stack">
+                    <span class="stack-kicker">MADE WITH:</span>
+                    <span>{ep.stack}</span>
+                  </div>
+                )}
+
+                <div class="sheet-footer">
+                  <span class="sheet-meta">{ep.meta}</span>
+                  {ep.watchUrl && (
+                    <a
+                      href={ep.watchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="watch-link"
+                    >
+                      [ Watch on YouTube Shorts ↗ ]
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Taped index card explaining the weird pipeline like a friend -->
+    <section class="card-section" aria-labelledby="card-heading">
+      <div class="index-card">
+        <div class="red-tape" aria-hidden="true">HOW IT ACTUALLY WORKS</div>
+        <h2 class="card-heading" id="card-heading">No Premiere, no CapCut, no templates</h2>
+
+        <ol class="hand-notes">
+          <li>
+            <strong>The scene is a web page.</strong> Each episode is a small JavaScript canvas/3D desk driven strictly by a pure <code>render(t)</code> function. Scrubbing to 23.4s gives the exact same shadow and paper curl every time.
+          </li>
+          <li>
+            <strong>Voice sets the clock, not the other way around.</strong> I generate the voice-over with ElevenLabs first, scan the MP3 for tiny 120ms+ gaps with Web Audio, and snap every object drop and caption to the spoken word.
+          </li>
+          <li>
+            <strong>Models &amp; code in the loop.</strong> Claude Code (Opus) and Gemini do the heavy lifting on Three.js/Canvas scene code, procedural paper/stamp textures, and checking rendered frames against a strict anti-slop guide. Every archive photo and line of code on screen still comes from a verified source.
+          </li>
+          <li>
+            <strong>Capture at the end.</strong> The browser plays cleanly at 30 fps (1080×1920), exports the raw video, and a short <code>ffmpeg</code> pass wraps AAC audio for YouTube Shorts.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <p class="closing-line">
+      More folders — and new series beyond Code Lore — will land here if this clicks.
+    </p>
+  </main>
+
+  <footer>
+    <div>NIKHIL SAHANI // h4r0015k</div>
+    <div>STATIC HTML • ZERO TRACKERS</div>
+    <div><a href="/">[← PORTFOLIO]</a></div>
+  </footer>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.tab;
+      tabs.forEach((t) => {
+        const active = t.dataset.tab === targetId;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.panel !== targetId;
+      });
+    });
+  });
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .studio-header {
+    margin-bottom: 34px;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed var(--accent-border);
+  }
+
+  .lead {
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.72;
+    margin-bottom: 12px;
+  }
+
+  .lead.secondary {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    margin-bottom: 0;
+  }
+
+  /* DARK DESK MAT (Code Lore callback — clean, no glow/HUD) */
+  .desk-mat {
+    background-color: #0d1117;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 6px;
+    padding: 20px 20px 24px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  .desk-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 0.78rem;
+    color: #b7c0cb;
+  }
+
+  .desk-caption strong {
+    color: #f3ede0;
+    font-weight: 700;
+  }
+
+  .desk-caption-sub {
+    font-size: 0.7rem;
+    color: #798492;
+  }
+
+  /* MANILA CASE FOLDER + TABS */
+  .folder-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding-left: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .folder-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .folder-tab {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 6px 13px 5px;
+    border: 1px solid #9f8a63;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+    background: #b9a47c;
+    color: #2f271b;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, transform 0.12s ease;
+    transform: translateY(1px);
+  }
+
+  .folder-tab.is-queued:not(.is-active) {
+    background: #9c8865;
+    color: #362e21;
+  }
+
+  .folder-tab:hover:not(.is-active) {
+    background: #cbb58d;
+  }
+
+  .folder-tab.is-active {
+    background: #d8c39b;
+    color: #1c1710;
+    padding-top: 8px;
+    transform: translateY(0);
+    position: relative;
+    z-index: 2;
+  }
+
+  .folder-jacket {
+    background: #d8c39b;
+    border: 1px solid #9f8a63;
+    border-radius: 4px;
+    padding: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+  }
+
+  /* PAPER DOSSIER SHEET */
+  .dossier-sheet {
+    background: #efe7d5;
+    color: #1f1c19;
+    border: 1px solid #d5cab2;
+    padding: 20px 20px 18px;
+    box-shadow: 0 4px 12px rgba(24, 19, 12, 0.18);
+    transform: rotate(-0.45deg);
+    transition: transform 0.18s ease;
+  }
+
+  .dossier-sheet:hover {
+    transform: rotate(0deg);
+  }
+
+  .sheet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .sheet-kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #5c5347;
+    padding-top: 2px;
+  }
+
+  .rubber-stamp {
+    display: inline-block;
+    border: 2px solid #c93322;
+    color: #c93322;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 2px;
+    transform: rotate(-3.5deg);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .sheet-title {
+    font-family: var(--font-mono);
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #161310;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .dossier-sheet.is-queued .sheet-title {
+    color: #463f36;
+  }
+
+  .sheet-teaser {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #2c2722;
+    margin-bottom: 16px;
+  }
+
+  .sheet-margin-note {
+    border-left: 3px solid #c93322;
+    padding: 2px 0 2px 12px;
+    margin-bottom: 18px;
+  }
+
+  .margin-tag {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #c93322;
+    margin-bottom: 3px;
+  }
+
+  .sheet-margin-note p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #473f36;
+  }
+
+  .sheet-stack {
+    font-size: 0.72rem;
+    line-height: 1.55;
+    color: #4f463b;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: baseline;
+  }
+
+  .stack-kicker {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #1f1c19;
+  }
+
+  .sheet-footer {
+    border-top: 1px dashed #c8bca4;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sheet-meta {
+    font-size: 0.72rem;
+    color: #665d50;
+  }
+
+  .watch-link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #c93322;
+    text-decoration: none;
+    padding: 3px 6px;
+    border-radius: 2px;
+    transition: background-color 0.12s ease;
+  }
+
+  .watch-link:hover {
+    background: rgba(201, 51, 34, 0.1);
+  }
+
+  /* TAPED INDEX CARD */
+  .card-section {
+    margin-top: 44px;
+    margin-bottom: 34px;
+  }
+
+  .index-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--border-radius);
+    padding: 26px 22px 22px;
+  }
+
+  .red-tape {
+    display: inline-block;
+    position: relative;
+    top: -36px;
+    margin-bottom: -22px;
+    background: #c93322;
+    color: #fff8f0;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    padding: 3px 11px;
+    transform: rotate(-1.2deg);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  }
+
+  .card-heading {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .hand-notes {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .hand-notes li {
+    font-size: 0.84rem;
+    line-height: 1.68;
+    color: var(--text-muted);
+  }
+
+  .hand-notes li::marker {
+    color: #c93322;
+    font-weight: 700;
+  }
+
+  .hand-notes strong {
+    color: var(--text-heading);
+  }
+
+  .hand-notes code {
+    font-size: 0.8rem;
+    color: var(--accent);
+    background: var(--bg-panel);
+    padding: 1px 5px;
+    border-radius: 2px;
+    border: 1px solid var(--accent-border);
+  }
+
+  .closing-line {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  @media (max-width: 560px) {
+    .desk-mat {
+      padding: 14px 12px 16px;
+    }
+
+    .folder-jacket {
+      padding: 11px;
+    }
+
+    .dossier-sheet {
+      padding: 16px 14px 14px;
+      transform: none;
+    }
+
+    .index-card {
+      padding: 24px 16px 18px;
+    }
+  }
+</style>
