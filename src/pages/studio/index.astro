@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const pageTitle = "Studio — Code-Generated Video Series | Nikhil Sahani";
 const pageDescription =
-  "Short-form videos built directly in code with Three.js, Canvas, Web Audio, Claude Code, and Gemini — featuring Code Lore (Ep. 1: The $75 Game, Ep. 2: JavaScript was a 10-day rush job).";
+  "Short-form videos built directly in code with Three.js, Canvas, Web Audio, Claude Code, and Gemini — featuring Code Lore (Ep. 1: The $75 Game, Ep. 2: JavaScript was a 10-day rush job, Ep. 3: Python started as a Christmas hobby).";
 const canonicalUrl = "https://nikhilsahani.com/studio/";
 const keywords = [
   "Nikhil Sahani",
@@ -11,6 +11,7 @@ const keywords = [
   "Code Lore",
   "The $75 Game",
   "JavaScript was a 10-day rush job",
+  "Python started as a Christmas hobby",
   "Three.js video generation",
   "Claude Code",
   "Gemini",
@@ -54,6 +55,13 @@ const jsonLd = {
             "item": {
               "@id": `${canonicalUrl}#code-lore-ep-2`
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@id": `${canonicalUrl}#code-lore-ep-3`
+            }
           }
         ]
       }
@@ -81,10 +89,27 @@ const jsonLd = {
       "name": "Code Lore Ep. 2: JavaScript was a 10-day rush job",
       "description": "How a 10-day throwaway prototype Brendan Eich hacked together for Netscape in 1995 got renamed JavaScript for marketing and ended up running the web. Built in code with Three.js, HTML5 Canvas, Web Audio, Gemini (Helium), and ElevenLabs.",
       "thumbnailUrl": "https://i.ytimg.com/vi/HPItUM6sbH0/hqdefault.jpg",
-      "uploadDate": "2026-12-19",
+      "uploadDate": "2026-12-18",
       "duration": "PT40S",
       "contentUrl": "https://youtube.com/shorts/HPItUM6sbH0",
       "embedUrl": "https://www.youtube.com/embed/HPItUM6sbH0",
+      "creator": {
+        "@id": "https://nikhilsahani.com/#person"
+      },
+      "isPartOf": {
+        "@id": `${canonicalUrl}#webpage`
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${canonicalUrl}#code-lore-ep-3`,
+      "name": "Code Lore Ep. 3: Python started as a Christmas hobby",
+      "description": "How Guido van Rossum got bored over Christmas 1989 in Amsterdam, built an indented scripting language named after Monty Python, and ended up powering modern AI. Built in code with Three.js, HTML5 Canvas, Web Audio, Gemini (Helium), and ElevenLabs.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/vRgKyP25VfI/hqdefault.jpg",
+      "uploadDate": "2026-12-19",
+      "duration": "PT47S",
+      "contentUrl": "https://youtube.com/shorts/vRgKyP25VfI",
+      "embedUrl": "https://www.youtube.com/embed/vRgKyP25VfI",
       "creator": {
         "@id": "https://nikhilsahani.com/#person"
       },
@@ -142,23 +167,25 @@ const episodes = [
   {
     id: "ep-3",
     tab: "Ep. 3",
-    stamp: "IN QUEUE",
+    stamp: "PUBLISHED",
     kicker: "CODE LORE · EPISODE 03",
-    title: "Queued — story not locked yet",
-    teaser: "The folder has tabs for five episodes, so I'm holding myself to at least five before judging whether this works.",
-    note: "Nothing drafted here yet.",
-    meta: "Up next",
-    queued: true
+    title: "Python started as a Christmas hobby",
+    teaser: "How Guido van Rossum got bored over Christmas 1989 in Amsterdam, built an indented scripting language named after Monty Python, and ended up powering modern AI.",
+    note: "Built on the same Ep. 1 dark-desk system with Gemini (Helium) — pairing CWI Amsterdam and Guido van Rossum archive photos with C vs. Python snippets and the 1991 Usenet release.",
+    meta: "47s · YouTube Shorts (1080×1920)",
+    stack: "Gemini (Helium) · ElevenLabs · Three.js · Canvas · Web Audio",
+    watchUrl: "https://youtube.com/shorts/vRgKyP25VfI",
+    queued: false
   },
   {
     id: "ep-4",
     tab: "Ep. 4",
-    stamp: "EMPTY TAB",
+    stamp: "IN QUEUE",
     kicker: "CODE LORE · EPISODE 04",
     title: "Queued — story not locked yet",
-    teaser: "Waiting on Episodes 1 through 3.",
+    teaser: "Next up in the case folder.",
     note: "Same rules apply: real photos, real source code, zero invented quotes.",
-    meta: "TBD",
+    meta: "Up next",
     queued: true
   },
   {
