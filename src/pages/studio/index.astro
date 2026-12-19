@@ -3,13 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const pageTitle = "Studio — Code-Generated Video Series | Nikhil Sahani";
 const pageDescription =
-  "Short-form videos built directly in code with Three.js, Canvas, Web Audio, Claude Code, and Gemini — starting with Code Lore Ep. 1: The $75 Game.";
+  "Short-form videos built directly in code with Three.js, Canvas, Web Audio, Claude Code, and Gemini — featuring Code Lore (Ep. 1: The $75 Game, Ep. 2: JavaScript was a 10-day rush job).";
 const canonicalUrl = "https://nikhilsahani.com/studio/";
 const keywords = [
   "Nikhil Sahani",
   "h4r0015k",
   "Code Lore",
   "The $75 Game",
+  "JavaScript was a 10-day rush job",
   "Three.js video generation",
   "Claude Code",
   "Gemini",
@@ -46,6 +47,13 @@ const jsonLd = {
             "item": {
               "@id": `${canonicalUrl}#code-lore-ep-1`
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@id": `${canonicalUrl}#code-lore-ep-2`
+            }
           }
         ]
       }
@@ -54,12 +62,29 @@ const jsonLd = {
       "@type": "VideoObject",
       "@id": `${canonicalUrl}#code-lore-ep-1`,
       "name": "Code Lore Ep. 1: The $75 Game",
-      "description": "How two guys trying to play a $75 space game ended up writing Unix and C. Built in code with Three.js, HTML5 Canvas, Web Audio, Claude Code (Opus), Gemini, and ElevenLabs.",
+      "description": "How two guys trying to play a $75 space game ended up writing Unix and C. Built in code with Three.js, HTML5 Canvas, Web Audio, Claude Code (Opus), Gemini (Hydrogen), and ElevenLabs.",
       "thumbnailUrl": "https://i.ytimg.com/vi/SvXVeSED1WA/hqdefault.jpg",
       "uploadDate": "2026-12-17",
       "duration": "PT55S",
       "contentUrl": "https://youtube.com/shorts/SvXVeSED1WA",
       "embedUrl": "https://www.youtube.com/embed/SvXVeSED1WA",
+      "creator": {
+        "@id": "https://nikhilsahani.com/#person"
+      },
+      "isPartOf": {
+        "@id": `${canonicalUrl}#webpage`
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${canonicalUrl}#code-lore-ep-2`,
+      "name": "Code Lore Ep. 2: JavaScript was a 10-day rush job",
+      "description": "How a 10-day throwaway prototype Brendan Eich hacked together for Netscape in 1995 got renamed JavaScript for marketing and ended up running the web. Built in code with Three.js, HTML5 Canvas, Web Audio, Gemini (Helium), and ElevenLabs.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/HPItUM6sbH0/hqdefault.jpg",
+      "uploadDate": "2026-12-19",
+      "duration": "PT40S",
+      "contentUrl": "https://youtube.com/shorts/HPItUM6sbH0",
+      "embedUrl": "https://www.youtube.com/embed/HPItUM6sbH0",
       "creator": {
         "@id": "https://nikhilsahani.com/#person"
       },
@@ -95,32 +120,34 @@ const episodes = [
     kicker: "CODE LORE · EPISODE 01",
     title: "The $75 Game",
     teaser: "How two guys trying to play a $75 space game ended up writing Unix and C.",
-    note: "I threw out the first draft because it looked like generic AI slop — glowing text, fake HUD chrome, all that. Rebuilt the whole thing as a quiet dark desk with real archive photos, hand-placed paper sheets, and one lamp casting shadows.",
+    note: "I threw out the first draft because it looked like generic AI slop — glowing text, fake HUD chrome, all that. Claude Code (Opus) rebuilt the quiet dark desk base with real archive photos and wrote the base layout/style instructions, paired with Gemini (Hydrogen) to finish the episode.",
     meta: "55s · YouTube Shorts (1080×1920)",
-    stack: "Claude Code (Opus) · Gemini · ElevenLabs · Three.js · Canvas · Web Audio",
+    stack: "Claude Code (Opus) · Gemini (Hydrogen) · ElevenLabs · Three.js · Canvas · Web Audio",
     watchUrl: "https://youtube.com/shorts/SvXVeSED1WA",
     queued: false
   },
   {
     id: "ep-2",
     tab: "Ep. 2",
-    stamp: "IN QUEUE",
+    stamp: "PUBLISHED",
     kicker: "CODE LORE · EPISODE 02",
-    title: "Locked in the drawer",
-    teaser: "Still picking which piece of software history deserves the next folder.",
-    note: "Got a few ideas written down, haven't pulled the archive sources or cut the voice-over yet.",
-    meta: "Up next",
-    queued: true
+    title: "JavaScript was a 10-day rush job",
+    teaser: "How a 10-day throwaway prototype Brendan Eich hacked together for Netscape in 1995 got renamed for marketing and ended up running the web.",
+    note: "Built on top of the Ep. 1 desk base and layout instructions using Gemini (Helium) without needing Opus — tighter 40-second pacing, real Netscape 0.92 and Wikimedia archive visuals, and zero filler between Mocha, LiveScript, and JavaScript.",
+    meta: "40s · YouTube Shorts (1080×1920)",
+    stack: "Gemini (Helium) · ElevenLabs · Three.js · Canvas · Web Audio",
+    watchUrl: "https://youtube.com/shorts/HPItUM6sbH0",
+    queued: false
   },
   {
     id: "ep-3",
     tab: "Ep. 3",
-    stamp: "EMPTY TAB",
+    stamp: "IN QUEUE",
     kicker: "CODE LORE · EPISODE 03",
     title: "Queued — story not locked yet",
     teaser: "The folder has tabs for five episodes, so I'm holding myself to at least five before judging whether this works.",
     note: "Nothing drafted here yet.",
-    meta: "TBD",
+    meta: "Up next",
     queued: true
   },
   {
@@ -146,6 +173,8 @@ const episodes = [
     queued: true
   }
 ];
+
+const defaultIdx = episodes.reduce((acc, ep, i) => (ep.queued ? acc : i), 0);
 ---
 
 <BaseLayout
@@ -186,10 +215,10 @@ const episodes = [
                 type="button"
                 role="tab"
                 id={`tab-${ep.id}`}
-                aria-selected={idx === 0 ? "true" : "false"}
+                aria-selected={idx === defaultIdx ? "true" : "false"}
                 aria-controls={`panel-${ep.id}`}
                 data-tab={ep.id}
-                class={`folder-tab ${idx === 0 ? "is-active" : ""} ${ep.queued ? "is-queued" : ""}`}
+                class={`folder-tab ${idx === defaultIdx ? "is-active" : ""} ${ep.queued ? "is-queued" : ""}`}
               >
                 {ep.tab}
               </button>
@@ -203,7 +232,7 @@ const episodes = [
                 id={`panel-${ep.id}`}
                 aria-labelledby={`tab-${ep.id}`}
                 data-panel={ep.id}
-                hidden={idx !== 0}
+                hidden={idx !== defaultIdx}
                 class={`dossier-sheet ${ep.queued ? "is-queued" : ""}`}
               >
                 <div class="sheet-top">
@@ -260,7 +289,7 @@ const episodes = [
             <strong>Voice sets the clock, not the other way around.</strong> I generate the voice-over with ElevenLabs first, scan the MP3 for tiny 120ms+ gaps with Web Audio, and snap every object drop and caption to the spoken word.
           </li>
           <li>
-            <strong>Models &amp; code in the loop.</strong> Claude Code (Opus) and Gemini do the heavy lifting on Three.js/Canvas scene code, procedural paper/stamp textures, and checking rendered frames against a strict anti-slop guide. Every archive photo and line of code on screen still comes from a verified source.
+            <strong>Models &amp; code in the loop.</strong> Claude Code (Opus) built the initial dark-desk base and wrote the layout/anti-slop instructions for Ep. 1 alongside Gemini (Hydrogen); newer episodes iterate on that foundation with Gemini (Helium) for Three.js/Canvas scenes, procedural paper/stamp textures, and frame checks. Every archive photo and line of code on screen still comes from a verified source.
           </li>
           <li>
             <strong>Capture at the end.</strong> The browser plays cleanly at 30 fps (1080×1920), exports the raw video, and a short <code>ffmpeg</code> pass wraps AAC audio for YouTube Shorts.
