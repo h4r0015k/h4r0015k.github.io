@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const pageTitle = "Studio — Code-Generated Video Series | Nikhil Sahani";
 const pageDescription =
-  "Short-form videos built directly in code with Three.js, Canvas, Web Audio, Claude Code, and Gemini — featuring Code Lore (Ep. 1: The $75 Game, Ep. 2: JavaScript was a 10-day rush job, Ep. 3: Python started as a Christmas hobby).";
+  "Short-form videos built directly in code with Three.js, Canvas, Web Audio, Claude Code, and Gemini — featuring Code Lore (Ep. 1: The $75 Game, Ep. 2: JavaScript was a 10-day rush job, Ep. 3: Python started as a Christmas hobby, Ep. 4: PHP was a résumé hit counter, Ep. 5: The language behind Roblox was built for oil).";
 const canonicalUrl = "https://nikhilsahani.com/studio/";
 const keywords = [
   "Nikhil Sahani",
@@ -12,6 +12,8 @@ const keywords = [
   "The $75 Game",
   "JavaScript was a 10-day rush job",
   "Python started as a Christmas hobby",
+  "PHP was a résumé hit counter",
+  "The language behind Roblox was built for oil",
   "Three.js video generation",
   "Claude Code",
   "Gemini",
@@ -62,6 +64,20 @@ const jsonLd = {
             "item": {
               "@id": `${canonicalUrl}#code-lore-ep-3`
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@id": `${canonicalUrl}#code-lore-ep-4`
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@id": `${canonicalUrl}#code-lore-ep-5`
+            }
           }
         ]
       }
@@ -110,6 +126,40 @@ const jsonLd = {
       "duration": "PT47S",
       "contentUrl": "https://youtube.com/shorts/vRgKyP25VfI",
       "embedUrl": "https://www.youtube.com/embed/vRgKyP25VfI",
+      "creator": {
+        "@id": "https://nikhilsahani.com/#person"
+      },
+      "isPartOf": {
+        "@id": `${canonicalUrl}#webpage`
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${canonicalUrl}#code-lore-ep-4`,
+      "name": "Code Lore Ep. 4: PHP was a résumé hit counter",
+      "description": "How Rasmus Lerdorf wrote tiny scripts in 1994 to count visits on his résumé, shared Personal Home Page Tools online, and accidentally built the language behind WordPress, Wikipedia, and Facebook. Built in code with Three.js, HTML5 Canvas, Web Audio, Gemini (Helium), and ElevenLabs.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Vp-soM1S-wg/hqdefault.jpg",
+      "uploadDate": "2026-12-22",
+      "duration": "PT50S",
+      "contentUrl": "https://youtube.com/shorts/Vp-soM1S-wg",
+      "embedUrl": "https://www.youtube.com/embed/Vp-soM1S-wg",
+      "creator": {
+        "@id": "https://nikhilsahani.com/#person"
+      },
+      "isPartOf": {
+        "@id": `${canonicalUrl}#webpage`
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${canonicalUrl}#code-lore-ep-5`,
+      "name": "Code Lore Ep. 5: The language behind Roblox was built for oil",
+      "description": "How Brazil's strict import rules in 1993 pushed three researchers in Rio to build an embeddable scripting language for Petrobras — Lua — that ended up powering Roblox, World of Warcraft, Balatro, and Neovim. Built in code with Three.js, HTML5 Canvas, Web Audio, Gemini (Helium), and ElevenLabs.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/7AK4JsVq5qI/hqdefault.jpg",
+      "uploadDate": "2026-12-22",
+      "duration": "PT54S",
+      "contentUrl": "https://youtube.com/shorts/7AK4JsVq5qI",
+      "embedUrl": "https://www.youtube.com/embed/7AK4JsVq5qI",
       "creator": {
         "@id": "https://nikhilsahani.com/#person"
       },
@@ -180,24 +230,28 @@ const episodes = [
   {
     id: "ep-4",
     tab: "Ep. 4",
-    stamp: "IN QUEUE",
+    stamp: "PUBLISHED",
     kicker: "CODE LORE · EPISODE 04",
-    title: "Queued — story not locked yet",
-    teaser: "Next up in the case folder.",
-    note: "Same rules apply: real photos, real source code, zero invented quotes.",
-    meta: "Up next",
-    queued: true
+    title: "PHP was a résumé hit counter",
+    teaser: "How Rasmus Lerdorf wrote tiny scripts in 1994 to count visits on his résumé, shared Personal Home Page Tools online, and accidentally built the language behind WordPress, Wikipedia, and Facebook.",
+    note: "Built on the same Ep. 1 dark-desk system with Gemini (Helium) — pairing Rasmus Lerdorf archive visuals, Personal Home Page Tools script snippets, and his 1995 Usenet announcement.",
+    meta: "50s · YouTube Shorts (1080×1920)",
+    stack: "Gemini (Helium) · ElevenLabs · Three.js · Canvas · Web Audio",
+    watchUrl: "https://youtube.com/shorts/Vp-soM1S-wg",
+    queued: false
   },
   {
     id: "ep-5",
     tab: "Ep. 5",
-    stamp: "EMPTY TAB",
+    stamp: "PUBLISHED",
     kicker: "CODE LORE · EPISODE 05",
-    title: "Queued — story not locked yet",
-    teaser: "End of the first case folder.",
-    note: "Once all five are up, I'll decide whether to keep going with Code Lore or try a totally different format.",
-    meta: "TBD",
-    queued: true
+    title: "The language behind Roblox was built for oil",
+    teaser: "How Brazil's strict import rules in 1993 pushed three researchers in Rio to build an embeddable scripting language for Petrobras — Lua — that ended up powering Roblox, World of Warcraft, Balatro, and Neovim.",
+    note: "Closes out the first five-episode Code Lore folder on the Ep. 1 desk system with Gemini (Helium) — tracing Rio's Petrobras C tools, Sol -> Lua, the 1996 Dr. Dobb's spotlight, and modern game engines.",
+    meta: "54s · YouTube Shorts (1080×1920)",
+    stack: "Gemini (Helium) · ElevenLabs · Three.js · Canvas · Web Audio",
+    watchUrl: "https://youtube.com/shorts/7AK4JsVq5qI",
+    queued: false
   }
 ];
 
