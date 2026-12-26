@@ -3,6 +3,7 @@ title: "Building Harbor: A Local Workbench for Claude Code"
 description: "Why I'm building Harbor, a local Go and web workbench to keep Claude Code sessions, plans, diff reviews, and GitHub PRs in one place."
 date: "2026-12-01"
 displayDate: "DEC 01, 2026"
+updatedDate: "2026-12-26"
 tag: "DEVTOOLS"
 readTime: "2 MIN READ"
 ogImage: "https://nikhilsahani.com/harbor/og-image.png"
@@ -48,6 +49,6 @@ The backend is a small Go daemon on `127.0.0.1` built on `net/http` with only th
 
 ## // WHERE IT STANDS
 
-It is still in early development and mostly shaped around my own daily workflow. Packaging everything into a single embedded binary and smoothing out edge cases are still in progress.
+It started around my own daily workflow and is still evolving as I use it. Prebuilt single-binary releases (`v0.1.0`) are now available on GitHub Releases, while smoothing out edge cases is ongoing.
 
 If you want to take a look, there is a hosted preview at [nikhilsahani.com/harbor](https://nikhilsahani.com/harbor/) and the source is on [GitHub](https://github.com/h4r0015k/harbor).

@@ -19,6 +19,7 @@ const ogImage = note.data.ogImage ?? "https://nikhilsahani.com/og-image.png";
 const ogImageAlt = note.data.ogImageAlt ?? note.data.title;
 
 const canonicalUrl = `https://nikhilsahani.com/notes/${note.id}/`;
+const modifiedDate = note.data.updatedDate ?? note.data.date;
 
 const techArticle: Record<string, any> = {
   "@type": "TechArticle",
@@ -31,7 +32,7 @@ const techArticle: Record<string, any> = {
   },
   "image": ogImage,
   "datePublished": note.data.date,
-  "dateModified": note.data.date,
+  "dateModified": modifiedDate,
   "articleSection": note.data.tag,
   "author": {
     "@type": "Person",
@@ -106,6 +107,7 @@ const jsonLd = {
   ogImage={ogImage}
   ogImageAlt={ogImageAlt}
   articlePublishedTime={note.data.date}
+  articleModifiedTime={note.data.updatedDate}
   articleSection={note.data.tag}
   jsonLd={jsonLd}
   keywords={keywords}
@@ -114,7 +116,13 @@ const jsonLd = {
   <header>
     <div class="article-meta">
       <span class="meta-tag">{note.data.tag}</span>
-      <span class="meta-time"><time datetime={note.data.date}>{note.data.displayDate || formatDisplayDate(note.data.date)}</time> • {note.data.readTime}</span>
+      <span class="meta-time">
+        <time datetime={note.data.date}>{note.data.displayDate || formatDisplayDate(note.data.date)}</time>
+        {note.data.updatedDate && (
+          <> • UPDATED <time datetime={note.data.updatedDate}>{formatDisplayDate(note.data.updatedDate)}</time></>
+        )}
+        {' '}• {note.data.readTime}
+      </span>
     </div>
     <h1>{note.data.title}</h1>
   </header>

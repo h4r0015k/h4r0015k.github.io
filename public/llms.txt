@@ -15,6 +15,8 @@ Nikhil Sahani (also known as h4r0015k) specializes in distributed systems, backe
 ## Software Projects
 - [Harbor](https://nikhilsahani.com/harbor/): Local workbench for Claude Code built with Go (PTY, WebSockets, fsnotify, MCP) and SolidJS for managing parallel sessions, plans, diffs, and PRs.
 - [Harbor Source Code](https://github.com/h4r0015k/harbor): GitHub repository for Harbor.
+- [LGTM?](https://nikhilsahani.com/lgtm/): Browser-based AI PR review game built with Three.js, SolidJS, and procedural Web Audio featuring TypeScript, Go, and Python diffs.
+- [LGTM? Source Code](https://github.com/h4r0015k/lgtm): GitHub repository for LGTM?.
 - [Mountain](https://nikhilsahani.com/Mountain/): Local-first, zero-knowledge browser password vault using Web Crypto API with AES-256-GCM, PBKDF2, and BIP-39 recovery in client-side IndexedDB.
 - [Mountain Source Code](https://github.com/h4r0015k/Mountain): GitHub repository for the Mountain zero-knowledge password vault.
 - [Memory Allocator Source Code](https://github.com/h4r0015k/Memory): Custom heap memory allocator in ANSI C implementing malloc, free, realloc, and calloc, tested via LD_PRELOAD.

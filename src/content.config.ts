@@ -8,6 +8,7 @@ const notes = defineCollection({
     description: z.string(),
     date: z.string(),
     displayDate: z.string().optional(),
+    updatedDate: z.string().optional(),
     tag: z.string().default('APPLIED AI'),
     readTime: z.string().default('2 MIN READ'),
     keywords: z.array(z.string()).optional(),

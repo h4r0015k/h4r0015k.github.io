@@ -55,51 +55,66 @@
 <div id="toast" class="toast"></div>
 
 <script>
+  function fallbackCopy(text: string, done: () => void) {
+    const t = document.createElement('textarea');
+    t.value = text;
+    t.style.position = 'fixed';
+    t.style.opacity = '0';
+    t.style.pointerEvents = 'none';
+    document.body.appendChild(t);
+    t.select();
+    try {
+      document.execCommand('copy');
+      done();
+    } finally {
+      document.body.removeChild(t);
+    }
+  }
+
   function initCopy() {
     const toast = document.getElementById('toast');
-    let toastTimer: any = null;
+    let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
     const showToast = (msg: string) => {
       if (!toast) return;
       toast.textContent = `▶ ${msg}`;
       toast.classList.add('show');
-      clearTimeout(toastTimer);
+      if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
     };
 
     const copyBtns = document.querySelectorAll<HTMLButtonElement>('.copy-btn');
     copyBtns.forEach(btn => {
+      const originalLabel = btn.textContent;
+      let btnTimer: ReturnType<typeof setTimeout> | null = null;
+
       btn.addEventListener('click', () => {
         const text = btn.getAttribute('data-copy');
         if (!text) return;
 
         const done = () => {
           showToast('COPIED TO CLIPBOARD');
-          const old = btn.textContent;
           btn.textContent = '[ COPIED ]';
           btn.classList.add('copied');
-          setTimeout(() => {
-            btn.textContent = old;
+          if (btnTimer) clearTimeout(btnTimer);
+          btnTimer = setTimeout(() => {
+            btn.textContent = originalLabel;
             btn.classList.remove('copied');
           }, 1500);
         };
 
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(done).catch(() => {
-            const t = document.createElement('textarea');
-            t.value = text;
-            t.style.position = 'fixed';
-            document.body.appendChild(t);
-            t.select();
-            document.execCommand('copy');
-            document.body.removeChild(t);
-            done();
-          });
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
         }
       });
     });
   }
 
-  document.addEventListener('DOMContentLoaded', initCopy);
-  initCopy();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCopy, { once: true });
+  } else {
+    initCopy();
+  }
 </script>
