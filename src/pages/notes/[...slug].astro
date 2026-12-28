@@ -5,13 +5,19 @@ import { formatDisplayDate } from '../../utils/date';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes');
-  return notes.map(note => ({
+  const sorted = [...notes].sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  );
+  return sorted.map((note) => ({
     params: { slug: note.id },
-    props: { note },
+    props: {
+      note,
+      relatedNotes: sorted.filter((n) => n.id !== note.id).slice(0, 3),
+    },
   }));
 }
 
-const { note } = Astro.props;
+const { note, relatedNotes } = Astro.props;
 const { Content } = await render(note);
 
 const keywords = note.data.keywords ?? [];
@@ -131,6 +137,27 @@ const jsonLd = {
     <article class="content">
       <Content />
     </article>
+
+    {relatedNotes.length > 0 && (
+      <aside class="article-footer-panel" aria-label="More notes">
+        <div class="projects-sublabel" style="margin-top: 0;">// MORE NOTES</div>
+        <div class="notes-ledger">
+          {relatedNotes.map((rel) => {
+            const shortDate = (rel.data.displayDate || formatDisplayDate(rel.data.date)).replace(/,\s*\d{4}$/, '');
+            return (
+              <a href={`/notes/${rel.id}/`} class="notes-ledger-row">
+                <time class="notes-ledger-date" datetime={rel.data.date}>{shortDate}</time>
+                <span class="notes-ledger-title">{rel.data.title}</span>
+                <span class="notes-ledger-right">
+                  <span class="tag">{rel.data.tag}</span>
+                  <span class="notes-ledger-arrow" aria-hidden="true">↗</span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </aside>
+    )}
   </main>
 
   <footer>

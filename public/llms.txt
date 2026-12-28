@@ -6,8 +6,7 @@ Nikhil Sahani (also known as h4r0015k) specializes in distributed systems, backe
 
 ## Core Pages & Notes
 - [Homepage](https://nikhilsahani.com/): Primary portfolio, background, and overview of production tools and systems experiments.
-- [Notes Archive](https://nikhilsahani.com/notes/): Occasional scratchpad notes on bugs, architecture decisions, and tooling write-ups.
-- [Studio](https://nikhilsahani.com/studio/): Code-generated short-form video series (Code Lore Ep. 1: The $75 Game, Ep. 2: JavaScript was a 10-day rush job, Ep. 3: Python started as a Christmas hobby, Ep. 4: PHP was a résumé hit counter, Ep. 5: The language behind Roblox was built for oil) along with the models and rendering pipeline used to make them.
+- [Notes Archive](https://nikhilsahani.com/notes/): Engineering notes on backend systems, AI dev workflows, and tools I build.
 - [Building LGTM?: AI Code Review Browser Game](https://nikhilsahani.com/notes/building-lgtm-a-pr-review-game/): Note on LGTM?, a Three.js and SolidJS browser game for reviewing AI-generated TypeScript, Go, and Python pull requests.
 - [Reviews Still Need a Human Owner](https://nikhilsahani.com/notes/reviews-still-need-a-human-owner/): Technical note on why pasting raw AI agent output onto pull requests breaks code ownership, and how to combine manual review with filtered agent checks.
 - [Running Parallel Claude Code Sessions with a Local Web UI](https://nikhilsahani.com/notes/building-harbor-local-workbench-for-claude-code/): Technical note on Harbor, an open-source Go and SolidJS local web UI for managing parallel Claude Code sessions, versioned plans, diff reviews, and GitHub PRs in one place.
@@ -30,4 +29,6 @@ Nikhil Sahani (also known as h4r0015k) specializes in distributed systems, backe
 - [Direct Email](mailto:hire@nikhilsahani.com): Direct contact for senior engineering roles and collaboration.
 
 ## Optional
+- [RSS Feed](https://nikhilsahani.com/rss.xml): RSS 2.0 feed of engineering notes.
+- [Studio](https://nikhilsahani.com/studio/): Code-generated short-form video series (Code Lore) and rendering pipeline notes.
 - [Sitemap Index](https://nikhilsahani.com/sitemap-index.xml): XML sitemap index listing all crawlable URLs.

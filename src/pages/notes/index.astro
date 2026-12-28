@@ -10,7 +10,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Notes - Nikhil Sahani",
-  "description": "A small collection of notes on random things I run into while building software by Nikhil Sahani.",
+  "description": "Engineering notes on backend systems, AI dev workflows, and tools built by Nikhil Sahani.",
   "url": "https://nikhilsahani.com/notes/",
   "publisher": {
     "@type": "Person",
@@ -22,16 +22,19 @@ const jsonLd = {
 
 <BaseLayout
   title="Notes - Nikhil Sahani"
-  description="A small collection of notes on random things I run into while building software: odd bugs, decisions that worked, and write-ups on tools."
+  description="Engineering notes on backend systems, AI dev workflows, and tools I build."
   canonicalUrl="https://nikhilsahani.com/notes/"
   jsonLd={jsonLd}
   navMode="notes"
 >
   <header>
-    <div class="role-badge">// SCRATCHPAD &amp; NOTES</div>
-    <h1>NOTES</h1>
+    <div class="projects-header-row">
+      <div class="role-badge" style="margin-bottom: 0; cursor: default;">// ENGINEERING NOTES</div>
+      <a href="/rss.xml" class="proj-btn">[ RSS FEED ]</a>
+    </div>
+    <h1 style="margin-top: 14px;">NOTES</h1>
     <p class="intro">
-      A small collection of notes on random things I run into while building software: odd bugs, decisions that worked, things that broke, and occasional write-ups on tools I'm playing with.
+      Engineering notes on backend systems, AI dev workflows, and tools I build.
     </p>
   </header>
 

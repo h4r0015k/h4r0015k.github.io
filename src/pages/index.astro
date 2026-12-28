@@ -8,7 +8,7 @@ import { formatDisplayDate } from '../utils/date';
 
 const allNotes = await getCollection('notes');
 const sortedNotes = allNotes.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
-const latestNote = sortedNotes[0];
+const recentNotes = sortedNotes.slice(0, 4);
 ---
 
 <BaseLayout>
@@ -28,7 +28,7 @@ const latestNote = sortedNotes[0];
     <div class="meta-bar">
       <span>Thane / Mumbai, India</span>
       <span class="hud-meta">•</span>
-      <span>Available for Senior Engineering Roles</span>
+      <span>Building Harbor &amp; Distributed Backends</span>
     </div>
   </header>
 
@@ -63,27 +63,34 @@ const latestNote = sortedNotes[0];
   <ProjectCarousel />
 
   <!-- Notes Preview Section (Driven by Content Collection) -->
-  {latestNote && (
+  {recentNotes.length > 0 && (
     <section id="notes">
       <div class="projects-header-row">
         <div class="section-header">// NOTES</div>
-        <a href="/notes/" class="proj-btn">[ ALL NOTES ↗ ]</a>
+        <div class="notes-header-actions">
+          <a href="/rss.xml" class="proj-btn">[ RSS ]</a>
+          <a href="/notes/" class="proj-btn">[ ALL NOTES ↗ ]</a>
+        </div>
       </div>
       <p class="section-intro">
-        Occasional scratchpad notes on things I run into: odd bugs, setups that worked, and write-ups on tools.
+        Engineering notes on backend systems, AI dev workflows, and tools I build.
       </p>
 
-      <a href={`/notes/${latestNote.id}/`} class="note-preview-card">
-        <div class="note-preview-top">
-          <span class="tag">{latestNote.data.tag}</span>
-          <span class="text-dim"><time datetime={latestNote.data.date}>{latestNote.data.displayDate || formatDisplayDate(latestNote.data.date)}</time> • {latestNote.data.readTime}</span>
-        </div>
-        <div class="note-preview-title">{latestNote.data.title}</div>
-        <p class="note-preview-desc">
-          {latestNote.data.description}
-        </p>
-        <span class="note-preview-link">[ READ NOTE ↗ ]</span>
-      </a>
+      <div class="notes-ledger">
+        {recentNotes.map((note) => {
+          const shortDate = (note.data.displayDate || formatDisplayDate(note.data.date)).replace(/,\s*\d{4}$/, '');
+          return (
+            <a href={`/notes/${note.id}/`} class="notes-ledger-row">
+              <time class="notes-ledger-date" datetime={note.data.date}>{shortDate}</time>
+              <span class="notes-ledger-title">{note.data.title}</span>
+              <span class="notes-ledger-right">
+                <span class="tag">{note.data.tag}</span>
+                <span class="notes-ledger-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
     </section>
   )}
 
