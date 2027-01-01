@@ -30,5 +30,4 @@ Nikhil Sahani (also known as h4r0015k) specializes in distributed systems, backe
 
 ## Optional
 - [RSS Feed](https://nikhilsahani.com/rss.xml): RSS 2.0 feed of engineering notes.
-- [Studio](https://nikhilsahani.com/studio/): Code-generated short-form video series (Code Lore) and rendering pipeline notes.
 - [Sitemap Index](https://nikhilsahani.com/sitemap-index.xml): XML sitemap index listing all crawlable URLs.
